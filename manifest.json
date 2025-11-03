@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "网站伪装器",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["disguise.js"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "remove_frame_headers",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "切换伪装"
+    }
+  }
+}
